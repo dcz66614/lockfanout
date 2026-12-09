@@ -1,0 +1,16 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "clique-plugin", extra = "basic" }, { package = "clique-plugin", extra = "full" }, { package = "clique-plugin", extra = "minimal" }],
+]
+
+[[package]]
+name = "clique-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "clique-plugin"
+version = "0.1.0"
+source = { virtual = "plugins/formatter" }

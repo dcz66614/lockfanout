@@ -1,0 +1,11 @@
+[project]
+name = "utf8-cafe"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"café-東京" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "café-東京" }],
+]

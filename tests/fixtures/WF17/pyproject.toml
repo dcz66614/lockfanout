@@ -1,0 +1,6 @@
+[project]
+name = "utf8-root"
+version = "0.1.0"
+
+[tool.uv.workspace]
+members = ["modules/*"]

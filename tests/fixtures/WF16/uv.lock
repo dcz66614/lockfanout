@@ -1,0 +1,26 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "crlf-core", extra = "base" }, { package = "crlf-addon-a", extra = "addon" }],
+    [
+        { package = "crlf-core", extra = "base" }, # [inside]
+        { package = "crlf-addon-b", extra = "addon" },
+    ],
+]
+
+[[package]]
+name = "crlf-core"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "crlf-addon-a"
+version = "0.1.0"
+source = { virtual = "addons/a" }
+
+[[package]]
+name = "crlf-addon-b"
+version = "0.1.0"
+source = { virtual = "addons/b" }
+conflicts = [[{ extra = "nested-decoy" }]]

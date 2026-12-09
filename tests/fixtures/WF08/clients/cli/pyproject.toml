@@ -1,0 +1,11 @@
+[project]
+name = "missing-ref-cli"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"local" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "local" }, { package = "missing-target" }],
+]

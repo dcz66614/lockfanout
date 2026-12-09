@@ -1,0 +1,14 @@
+[project]
+name = "bad-selector"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"fast" = []
+
+[dependency-groups]
+"build" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "fast", group = "build" }],
+]

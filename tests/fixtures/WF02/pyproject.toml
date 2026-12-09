@@ -1,0 +1,7 @@
+[project]
+name = "quiet-root"
+version = "0.1.0"
+
+[tool.uv.workspace]
+members = ["tools/*"]
+exclude = ["tools/archive"]

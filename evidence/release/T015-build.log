@@ -1,0 +1,182 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools==68.1.2
+  - wheel==0.42.0
+* Getting build dependencies for sdist...
+running egg_info
+creating src/lockfanout.egg-info
+writing src/lockfanout.egg-info/PKG-INFO
+writing dependency_links to src/lockfanout.egg-info/dependency_links.txt
+writing entry points to src/lockfanout.egg-info/entry_points.txt
+writing top-level names to src/lockfanout.egg-info/top_level.txt
+writing manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+reading manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==68.1.2
+  - wheel==0.42.0
+* Building sdist...
+running sdist
+running egg_info
+writing src/lockfanout.egg-info/PKG-INFO
+writing dependency_links to src/lockfanout.egg-info/dependency_links.txt
+writing entry points to src/lockfanout.egg-info/entry_points.txt
+writing top-level names to src/lockfanout.egg-info/top_level.txt
+reading manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+running check
+creating lockfanout-1.0.0
+creating lockfanout-1.0.0/src
+creating lockfanout-1.0.0/src/lockfanout
+creating lockfanout-1.0.0/src/lockfanout.egg-info
+creating lockfanout-1.0.0/tests
+copying files to lockfanout-1.0.0...
+copying LICENSE -> lockfanout-1.0.0
+copying README.md -> lockfanout-1.0.0
+copying pyproject.toml -> lockfanout-1.0.0
+copying src/lockfanout/__init__.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/__main__.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/analysis.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/attribution.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/cli.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/conflict_graph.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/discovery.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/duplication.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/errors.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/lockfile_reader.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/pyproject_reader.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/render_html.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/render_json.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/render_markdown.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/report_model.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/scenario_count.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/selectors.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout/toml_spans.py -> lockfanout-1.0.0/src/lockfanout
+copying src/lockfanout.egg-info/PKG-INFO -> lockfanout-1.0.0/src/lockfanout.egg-info
+copying src/lockfanout.egg-info/SOURCES.txt -> lockfanout-1.0.0/src/lockfanout.egg-info
+copying src/lockfanout.egg-info/dependency_links.txt -> lockfanout-1.0.0/src/lockfanout.egg-info
+copying src/lockfanout.egg-info/entry_points.txt -> lockfanout-1.0.0/src/lockfanout.egg-info
+copying src/lockfanout.egg-info/top_level.txt -> lockfanout-1.0.0/src/lockfanout.egg-info
+copying tests/test_attribution.py -> lockfanout-1.0.0/tests
+copying tests/test_cli.py -> lockfanout-1.0.0/tests
+copying tests/test_conflict_graph.py -> lockfanout-1.0.0/tests
+copying tests/test_contracts.py -> lockfanout-1.0.0/tests
+copying tests/test_discovery.py -> lockfanout-1.0.0/tests
+copying tests/test_duplicate_bytes.py -> lockfanout-1.0.0/tests
+copying tests/test_html_report.py -> lockfanout-1.0.0/tests
+copying tests/test_lockfile_schema.py -> lockfanout-1.0.0/tests
+copying tests/test_package.py -> lockfanout-1.0.0/tests
+copying tests/test_renderers.py -> lockfanout-1.0.0/tests
+copying tests/test_scenario_count.py -> lockfanout-1.0.0/tests
+Writing lockfanout-1.0.0/setup.cfg
+Creating tar archive
+removing 'lockfanout-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools==68.1.2
+  - wheel==0.42.0
+* Getting build dependencies for wheel...
+running egg_info
+writing src/lockfanout.egg-info/PKG-INFO
+writing dependency_links to src/lockfanout.egg-info/dependency_links.txt
+writing entry points to src/lockfanout.egg-info/entry_points.txt
+writing top-level names to src/lockfanout.egg-info/top_level.txt
+reading manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+* Installing packages in isolated environment:
+  - wheel
+* Installed build dependency versions:
+  - setuptools==68.1.2
+  - wheel==0.42.0
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/lockfanout
+copying src/lockfanout/toml_spans.py -> build/lib/lockfanout
+copying src/lockfanout/selectors.py -> build/lib/lockfanout
+copying src/lockfanout/scenario_count.py -> build/lib/lockfanout
+copying src/lockfanout/report_model.py -> build/lib/lockfanout
+copying src/lockfanout/render_markdown.py -> build/lib/lockfanout
+copying src/lockfanout/render_json.py -> build/lib/lockfanout
+copying src/lockfanout/render_html.py -> build/lib/lockfanout
+copying src/lockfanout/pyproject_reader.py -> build/lib/lockfanout
+copying src/lockfanout/lockfile_reader.py -> build/lib/lockfanout
+copying src/lockfanout/errors.py -> build/lib/lockfanout
+copying src/lockfanout/duplication.py -> build/lib/lockfanout
+copying src/lockfanout/discovery.py -> build/lib/lockfanout
+copying src/lockfanout/conflict_graph.py -> build/lib/lockfanout
+copying src/lockfanout/cli.py -> build/lib/lockfanout
+copying src/lockfanout/attribution.py -> build/lib/lockfanout
+copying src/lockfanout/analysis.py -> build/lib/lockfanout
+copying src/lockfanout/__main__.py -> build/lib/lockfanout
+copying src/lockfanout/__init__.py -> build/lib/lockfanout
+running egg_info
+writing src/lockfanout.egg-info/PKG-INFO
+writing dependency_links to src/lockfanout.egg-info/dependency_links.txt
+writing entry points to src/lockfanout.egg-info/entry_points.txt
+writing top-level names to src/lockfanout.egg-info/top_level.txt
+reading manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/lockfanout.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/__init__.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/__main__.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/analysis.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/attribution.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/cli.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/conflict_graph.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/discovery.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/duplication.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/errors.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/lockfile_reader.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/pyproject_reader.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/render_html.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/render_json.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/render_markdown.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/report_model.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/scenario_count.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/selectors.py -> build/bdist.linux-x86_64/wheel/lockfanout
+copying build/lib/lockfanout/toml_spans.py -> build/bdist.linux-x86_64/wheel/lockfanout
+running install_egg_info
+Copying src/lockfanout.egg-info to build/bdist.linux-x86_64/wheel/lockfanout-1.0.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/lockfanout-1.0.0.dist-info/WHEEL
+creating '/home/hatch/workspace/p042-establishment/lockfanout/dist/.tmp-z7vfdoep/lockfanout-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'lockfanout/__init__.py'
+adding 'lockfanout/__main__.py'
+adding 'lockfanout/analysis.py'
+adding 'lockfanout/attribution.py'
+adding 'lockfanout/cli.py'
+adding 'lockfanout/conflict_graph.py'
+adding 'lockfanout/discovery.py'
+adding 'lockfanout/duplication.py'
+adding 'lockfanout/errors.py'
+adding 'lockfanout/lockfile_reader.py'
+adding 'lockfanout/pyproject_reader.py'
+adding 'lockfanout/render_html.py'
+adding 'lockfanout/render_json.py'
+adding 'lockfanout/render_markdown.py'
+adding 'lockfanout/report_model.py'
+adding 'lockfanout/scenario_count.py'
+adding 'lockfanout/selectors.py'
+adding 'lockfanout/toml_spans.py'
+adding 'lockfanout-1.0.0.dist-info/LICENSE'
+adding 'lockfanout-1.0.0.dist-info/METADATA'
+adding 'lockfanout-1.0.0.dist-info/WHEEL'
+adding 'lockfanout-1.0.0.dist-info/entry_points.txt'
+adding 'lockfanout-1.0.0.dist-info/top_level.txt'
+adding 'lockfanout-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built lockfanout-1.0.0.tar.gz and lockfanout-1.0.0-py3-none-any.whl

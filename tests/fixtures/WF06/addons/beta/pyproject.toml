@@ -1,0 +1,12 @@
+[project]
+name = "repeat-beta"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"dev" = []
+"prod" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "dev" }, { extra = "prod" }],
+]

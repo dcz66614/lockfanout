@@ -1,0 +1,21 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "quality-root", group = "lint" }, { package = "quality-root", group = "format" }],
+]
+
+[[package]]
+name = "quality-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "quality-agent"
+version = "0.1.0"
+source = { virtual = "apps/agent" }
+
+[[package]]
+name = "quality-core"
+version = "0.1.0"
+source = { virtual = "libs/shared/core" }

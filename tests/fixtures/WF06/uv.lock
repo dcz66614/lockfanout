@@ -1,0 +1,22 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "repeat-alpha", extra = "dev" }, { package = "repeat-alpha", extra = "prod" }],
+    [{ package = "repeat-beta", extra = "prod" }, { package = "repeat-beta", extra = "dev" }],
+]
+
+[[package]]
+name = "repeat-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "repeat-alpha"
+version = "0.1.0"
+source = { virtual = "addons/alpha" }
+
+[[package]]
+name = "repeat-beta"
+version = "0.1.0"
+source = { virtual = "addons/beta" }

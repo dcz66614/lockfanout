@@ -1,0 +1,14 @@
+[project]
+name = "cluster-10"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"mode-10-a" = []
+"mode-10-b" = []
+"mode-10-c" = []
+"mode-10-d" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "mode-10-a" }, { extra = "mode-10-b" }, { extra = "mode-10-c" }, { extra = "mode-10-d" }],
+]

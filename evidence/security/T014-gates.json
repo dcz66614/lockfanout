@@ -1,0 +1,161 @@
+{
+  "benchmark_command": {
+    "command": [
+      ".venv/bin/python",
+      "scripts/benchmark_core.py",
+      "--members",
+      "80",
+      "--runs",
+      "30"
+    ],
+    "exit_code": 0,
+    "stdout": "PASS: 30 runs, 80 members, 160 selectors, 320 edges, 8 components of 20. Core p50 19.344 ms, p95 21.904 ms. HTML 22.598 ms.\nEvidence: evidence/performance/benchmark-80x30.json\n",
+    "stderr": "",
+    "timeout_seconds": 30,
+    "wall_ms": 1224.096566000071,
+    "measurement": null
+  },
+  "a_path_containment": {
+    "passed": true,
+    "WF15_glob": {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "lockfanout",
+        "validate",
+        "--project",
+        "tests/fixtures/WF15"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "INPUT_ERROR: /home/hatch/workspace/p042-establishment/lockfanout/tests/fixtures/WF15/..: resolves outside the workspace root: /home/hatch/workspace/p042-establishment/lockfanout/tests/fixtures\n",
+      "timeout_seconds": 30,
+      "wall_ms": 139.36223200016684,
+      "measurement": null
+    },
+    "member_symlink": {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "lockfanout",
+        "validate",
+        "--project",
+        "/tmp/lockfanout-security-ve63_a_e/workspace"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "INPUT_ERROR: /tmp/lockfanout-security-ve63_a_e/workspace/members/escape: resolves outside the workspace root: /tmp/lockfanout-security-ve63_a_e/outside\n",
+      "timeout_seconds": 30,
+      "wall_ms": 120.23292799995033,
+      "measurement": null
+    }
+  },
+  "b_oversized_input": {
+    "passed": true,
+    "size_cap_bytes": 33554432,
+    "under_cap": {
+      "bytes": 4920169,
+      "synthetic_package_tables": 40000,
+      "command": [
+        ".venv/bin/python",
+        "-c",
+        "import json, resource, sys, time\nfrom lockfanout.cli import main\nstart = time.perf_counter()\ncode = main(sys.argv[1:])\npeak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nprint(\"T014_RESOURCE \" + json.dumps({\n    \"execution_ms\": (time.perf_counter() - start) * 1000,\n    \"peak_rss_bytes\": peak if sys.platform == \"darwin\" else peak * 1024,\n}), file=sys.stderr)\nraise SystemExit(code)\n",
+        "validate",
+        "--project",
+        "/tmp/lockfanout-security-ve63_a_e/workspace"
+      ],
+      "exit_code": 0,
+      "stdout": "Validation passed. Workspace members: 1. Warnings: 1.\n",
+      "stderr": "T014_RESOURCE {\"execution_ms\": 1689.3764120000014, \"peak_rss_bytes\": 84209664}\n",
+      "timeout_seconds": 30,
+      "wall_ms": 1801.3269359998958,
+      "measurement": {
+        "execution_ms": 1689.3764120000014,
+        "peak_rss_bytes": 84209664
+      }
+    },
+    "over_cap": {
+      "bytes": 33554433,
+      "command": [
+        ".venv/bin/python",
+        "-c",
+        "import json, resource, sys, time\nfrom lockfanout.cli import main\nstart = time.perf_counter()\ncode = main(sys.argv[1:])\npeak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nprint(\"T014_RESOURCE \" + json.dumps({\n    \"execution_ms\": (time.perf_counter() - start) * 1000,\n    \"peak_rss_bytes\": peak if sys.platform == \"darwin\" else peak * 1024,\n}), file=sys.stderr)\nraise SystemExit(code)\n",
+        "validate",
+        "--project",
+        "/tmp/lockfanout-security-ve63_a_e/workspace"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "INPUT_ERROR: /tmp/lockfanout-security-ve63_a_e/workspace/uv.lock: TOML file exceeds 33554432 bytes\nT014_RESOURCE {\"execution_ms\": 25.45709499986515, \"peak_rss_bytes\": 54145024}\n",
+      "timeout_seconds": 30,
+      "wall_ms": 145.69436000010683,
+      "measurement": {
+        "execution_ms": 25.45709499986515,
+        "peak_rss_bytes": 54145024
+      }
+    }
+  },
+  "d_html_offline": {
+    "passed": true,
+    "scan_command": ".venv/bin/python scripts/check_t014_security.py --scan-html docs/SAMPLE_REPORT.html",
+    "generated_report_check_command": ".venv/bin/python scripts/check_t014_security.py",
+    "pattern": "https?://|(?:(?:[\\w:-]*href|src(?:set)?)\\s*=\\s*[\\\"']?)//|\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|@import\\b|\\bimport\\s*\\(|<\\s*(?:script|link|img)\\b[^>]*(?:src|href)\\s*=|\\burl\\s*\\(",
+    "cli_generation": {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "lockfanout",
+        "analyze",
+        "--project",
+        "tests/fixtures/WF01",
+        "--format",
+        "html"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "timeout_seconds": 30,
+      "wall_ms": 114.16713999983585,
+      "measurement": null
+    },
+    "reports": {
+      "docs/SAMPLE_REPORT.html": {
+        "sha256": "60a4e2616b20c0601f655e5708d71e701a680c5cbfe03ba9d046ee8428ed9c2a",
+        "matches": []
+      },
+      "benchmark workspace (timed render)": {
+        "sha256": "42f076bbcb2b7cf2ce32da2dd4858af9a9f9e405c0df8b0505ce92e7924b2258",
+        "matches": []
+      },
+      "WF01 CLI report": {
+        "sha256": "a01ddef92d38d45d4088a99fb2619f516655aaf1ebfe38c2e384206df865592f",
+        "matches": []
+      }
+    }
+  },
+  "wf10_count_budget": {
+    "command": [
+      ".venv/bin/python",
+      "-c",
+      "import json, resource, sys, time\nfrom pathlib import Path\nfrom lockfanout.conflict_graph import build_conflict_graph\nfrom lockfanout.lockfile_reader import read_lockfile\nfrom lockfanout.pyproject_reader import read_pyproject\nfrom lockfanout.scenario_count import count_scenarios\nroot = Path(sys.argv[1])\n_, groups = read_pyproject(root / \"pyproject.toml\")\ngraph, _ = build_conflict_graph(groups + read_lockfile(root / \"uv.lock\").conflicts)\nstart = time.perf_counter()\ncount = count_scenarios(graph)\nelapsed = (time.perf_counter() - start) * 1000\npeak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nprint(\"T014_RESOURCE \" + json.dumps({\n    \"execution_ms\": elapsed,\n    \"peak_rss_bytes\": peak if sys.platform == \"darwin\" else peak * 1024,\n}), file=sys.stderr)\nprint(json.dumps({\n    \"status\": count.status,\n    \"valid\": count.valid_activation_sets,\n    \"states_visited\": count.states_visited,\n    \"vertices\": len(graph.vertices),\n    \"edges\": len(graph.unique_edges),\n    \"components\": len(graph.components),\n}))\n",
+      "tests/fixtures/WF10"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"status\": \"COUNT_LIMIT_REACHED\", \"valid\": null, \"states_visited\": 100000, \"vertices\": 35, \"edges\": 34, \"components\": 1}\n",
+    "stderr": "T014_RESOURCE {\"execution_ms\": 222.46773000006215, \"peak_rss_bytes\": 31457280}\n",
+    "timeout_seconds": 30,
+    "wall_ms": 324.6938180000143,
+    "measurement": {
+      "execution_ms": 222.46773000006215,
+      "peak_rss_bytes": 31457280
+    },
+    "counter": {
+      "status": "COUNT_LIMIT_REACHED",
+      "valid": null,
+      "states_visited": 100000,
+      "vertices": 35,
+      "edges": 34,
+      "components": 1
+    },
+    "passed": true
+  }
+}

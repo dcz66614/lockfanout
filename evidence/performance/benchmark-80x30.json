@@ -1,0 +1,119 @@
+{
+  "benchmark_shape": {
+    "members": 80,
+    "root_projects": 1,
+    "workspace_member_directories": 79,
+    "selectors": 160,
+    "unique_edges": 320,
+    "components": 8,
+    "vertices_per_component": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "edges_per_component": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "members_per_component": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "selectors_per_member": 2,
+    "component_seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007
+    ],
+    "connectivity_correction": {
+      "seed": 2004,
+      "removed_edge": [
+        2,
+        6
+      ],
+      "added_edge": [
+        6,
+        7
+      ],
+      "vertex_indices": "zero-based within the component"
+    }
+  },
+  "runs": 30,
+  "raw_ms": [
+    21.517776,
+    21.015984,
+    20.644616,
+    20.943796,
+    19.378247,
+    21.904337,
+    18.980801,
+    21.866479,
+    24.657426,
+    19.821622,
+    18.419429,
+    18.688993,
+    19.146239,
+    19.998758,
+    19.216335,
+    18.884477,
+    18.811146,
+    18.973881,
+    19.290125,
+    19.309224,
+    19.714231,
+    18.928393,
+    19.525358,
+    18.497086,
+    18.877727,
+    20.086299,
+    19.717906,
+    18.627711,
+    18.559249,
+    20.218407
+  ],
+  "p50_ms": 19.3437355,
+  "p95_ms": 21.904337,
+  "p95_limit_ms": 100,
+  "result": "PASS",
+  "percentiles": "p50 uses the median; p95 uses nearest rank (ceil(0.95 \u00d7 runs)).",
+  "timing_scope": "Core only: production graph build, exact independent-set count, raw spans, duplicate-byte measurement and attribution. Workspace creation, reads, TOML parsing, process startup, report assembly and HTML generation are outside the core timer.",
+  "environment": {
+    "python": "3.12.3",
+    "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "distribution": "Ubuntu 24.04.5 LTS",
+    "cpu_count": 4,
+    "affinity_cpu_count": 4,
+    "physical_memory_bytes": 8386400256
+  },
+  "valid_activation_sets": "155239923944087236748279318400",
+  "count_status": "EXACT",
+  "states_visited": 1313,
+  "repeated_group_bytes_raw": 29164,
+  "html_generation_ms": 22.598217,
+  "html_offline_scan": {
+    "sha256": "42f076bbcb2b7cf2ce32da2dd4858af9a9f9e405c0df8b0505ce92e7924b2258",
+    "matches": []
+  }
+}

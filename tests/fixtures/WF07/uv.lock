@@ -1,0 +1,21 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "cross-api" }, { package = "cross-engine", group = "bench" }],
+]
+
+[[package]]
+name = "cross-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "cross-api"
+version = "0.1.0"
+source = { virtual = "services/api" }
+
+[[package]]
+name = "cross-engine"
+version = "0.1.0"
+source = { virtual = "engines/worker" }

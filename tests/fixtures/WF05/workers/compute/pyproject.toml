@@ -1,0 +1,16 @@
+[project]
+name = "star-compute"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"auto" = []
+"cpu" = []
+"gpu" = []
+"tpu" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "auto" }, { extra = "cpu" }],
+    [{ extra = "auto" }, { extra = "gpu" }],
+    [{ extra = "auto" }, { extra = "tpu" }],
+]

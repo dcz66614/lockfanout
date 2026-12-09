@@ -1,0 +1,6 @@
+[project]
+name = "quiet-live"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"available" = []

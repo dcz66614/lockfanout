@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LockFanout report</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #edf1f1; --panel: #fff; --ink: #172b30; --muted: #496168;
+  --line: #c7d3d6; --accent: #075c61; --tint: #e0f2ef; --edge: #607d85;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101b20; --panel: #16262d; --ink: #eff7f7; --muted: #b8ced2;
+    --line: #39525a; --accent: #9ae6dd; --tint: #203b40; --edge: #a6bfc6;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main, .top { max-width: 86rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); }
+header { background: var(--panel); border-bottom: 1px solid var(--line); }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: 2rem; letter-spacing: -.04em; }
+h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+h3 { font-size: 1rem; }
+code, .metric dd, .bytes { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+dd { margin: 0; overflow-wrap: anywhere; }
+dt, .muted { color: var(--muted); }
+.identity, .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.identity { justify-content: space-between; }
+.metadata { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .75rem; font-size: .875rem; }
+.metadata > div { min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; }
+.metric, .panel { border: 1px solid var(--line); background: var(--panel); border-radius: .65rem; }
+.metric { padding: .75rem 1rem; }
+.metric dd { color: var(--accent); font-size: 1.6rem; font-weight: 700; }
+.metric small { color: var(--muted); }
+.panel { padding: 1rem; min-width: 0; margin-top: 1rem; }
+.overview, .notes { display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr); gap: 1rem; }
+.notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 58rem) { .overview, .notes { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.scroll { overflow: auto; }
+.graph-scroll { margin-top: .75rem; max-height: 36rem; border: 1px solid var(--line); border-radius: .4rem; }
+svg { display: block; }
+.member-box { fill: var(--tint); stroke: var(--line); }
+.member-name { fill: var(--ink); font-size: 14px; font-weight: 650; }
+.conflict-edge { stroke: var(--edge); stroke-width: 2; cursor: pointer; }
+.conflict-edge:hover, .conflict-edge:focus-visible, .conflict-edge.is-selected { stroke: var(--accent); stroke-width: 5; }
+.selector-node { cursor: pointer; }
+.selector-node rect { fill: var(--panel); stroke: var(--accent); stroke-width: 1.5; }
+.selector-node text { fill: var(--ink); font: 12px ui-monospace, monospace; pointer-events: none; }
+.selector-node:hover rect, .selector-node:focus-visible rect, .selector-node.is-selected rect { stroke-width: 4; }
+.is-dimmed { opacity: .25; }
+.details { margin-top: .75rem; padding: .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+.details dl, .facts { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .35rem .8rem; margin-top: .45rem; }
+.details ul, .warnings { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
+button, select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); padding: .3rem .6rem; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed="true"] { background: var(--tint); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#member-filter { max-width: 100%; }
+.contributions { list-style: none; margin: 0; padding: 0; }
+.contributions li + li { margin-top: .45rem; }
+.contribution { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; width: 100%; text-align: left; overflow-wrap: anywhere; }
+.bar-track { grid-column: 1 / -1; height: .4rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
+.bar { display: block; height: 100%; background: var(--accent); }
+.unattributed { margin-top: .75rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; color: var(--muted); margin-bottom: .5rem; }
+th, td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead { background: var(--tint); }
+td { overflow-wrap: anywhere; }
+td:first-child, td:nth-last-child(-n+2) { white-space: nowrap; }
+.count-note, .warnings { margin-top: .75rem; }
+@media print {
+  :root { color-scheme: light; --page: #fff; --panel: #fff; --ink: #111; --muted: #333; --line: #bbb; --accent: #15484a; --tint: #eee; --edge: #555; }
+  main, .top { padding: .5rem; }
+  .actions, .filter { display: none; }
+  .overview, .notes { display: block; }
+  .graph-scroll { max-height: none; }
+  svg { width: 100%; height: auto; }
+  .is-dimmed { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="identity">
+      <h1>LockFanout</h1>
+      <div class="toolbar actions">
+        <button type="button" id="print-report">Print report</button>
+        <button type="button" id="download-report">Download JSON</button>
+      </div>
+    </div>
+    <dl class="metadata">
+      <div><dt>Workspace-relative project path</dt><dd><code>.</code></dd></div>
+      <div><dt>Generated (UTC)</dt><dd><time id="generation-time" datetime="2026-12-09T01:39:50+00:00">2026-12-09T01:39:50+00:00</time></dd></div>
+      <div><dt>Tool version</dt><dd>1.0.0</dd></div>
+      <div><dt>Root pyproject.toml SHA-256</dt><dd><code>b336ecb9c3d567e9d84eee603df45b45cb4f2f65d2717f37be2f2e8c94a58a93</code></dd></div>
+      <div><dt>uv.lock SHA-256</dt><dd><code>7833808fbc4fb3595eede3df12a306eb35f37328c5387ccb24bcd8625a01fec3</code></dd></div>
+    </dl>
+  </div>
+</header>
+<main>
+  <dl class="kpis" aria-label="Key metrics"><div class="metric"><dt>Workspace members</dt><dd data-metric="member_count">2</dd></div><div class="metric"><dt>Conflict groups</dt><dd data-metric="group_count">1</dd></div><div class="metric"><dt>Selectors</dt><dd data-metric="selector_count">2</dd></div><div class="metric"><dt>Unique conflict edges</dt><dd data-metric="unique_edge_count">1</dd></div><div class="metric"><dt>Compatible activation sets</dt><dd data-metric="valid_activation_sets">3</dd></div><div class="metric"><dt>Repeated group bytes (raw)</dt><dd data-metric="repeated_group_bytes_raw">0</dd></div></dl>
+  <div class="overview">
+    <section class="panel" aria-labelledby="graph-heading">
+      <h2 id="graph-heading">Conflict graph</h2>
+<div class="toolbar">
+  <label class="filter">Highlight member <select id="member-filter" aria-label="Highlight member">
+    <option value="">All members</option><option value="0">wf01-member</option></select></label>
+  <span id="filter-status" role="status" class="muted"></span>
+</div>
+<p id="graph-legend" class="muted">Each box groups selectors by member. Lines show conflicts.</p>
+
+<div class="scroll graph-scroll" role="region" aria-label="Scrollable conflict graph" tabindex="0">
+  <svg id="conflict-graph" width="318" height="112" viewBox="0 0 318 112"
+       role="group" aria-label="Selector conflict graph" aria-describedby="graph-legend">
+    <g><title>wf01-member</title><rect class="member-box" x="12" y="12" width="294" height="88" rx="8"/><text class="member-name" x="24" y="36">wf01-member</text></g>
+    <line class="conflict-edge" x1="89" y1="66" x2="229" y2="66" role="button" tabindex="0" aria-label="Conflict wf01-member extra cpu ↔ wf01-member extra cuda" data-member="0" data-other-member="0" data-detail="edge-detail-0"><title>wf01-member extra cpu ↔ wf01-member extra cuda</title></line>
+    <g class="selector-node" role="button" tabindex="0" aria-label="Selector wf01-member extra cpu, member wf01-member" data-member="0" data-detail="selector-detail-0"><title>wf01-member extra cpu
+Member: wf01-member
+packages/member/pyproject.toml (group 0)
+uv.lock (group 0)</title><rect x="31" y="52" width="116" height="28" rx="6"/><text x="89" y="66" text-anchor="middle" dominant-baseline="middle">extra cpu</text></g><g class="selector-node" role="button" tabindex="0" aria-label="Selector wf01-member extra cuda, member wf01-member" data-member="0" data-detail="selector-detail-1"><title>wf01-member extra cuda
+Member: wf01-member
+packages/member/pyproject.toml (group 0)
+uv.lock (group 0)</title><rect x="171" y="52" width="116" height="28" rx="6"/><text x="229" y="66" text-anchor="middle" dominant-baseline="middle">extra cuda</text></g>
+  </svg>
+</div>
+<div class="details" id="graph-details" role="region" aria-label="Graph details" aria-live="polite">
+  <p class="muted">Select a selector or conflict line to view its declaration sources.</p>
+</div>
+<template id="selector-detail-0"><h3>Selector details</h3><dl><dt>Selector</dt><dd><code>wf01-member extra cpu</code></dd><dt>Member</dt><dd>wf01-member</dd><dt>Declaration sources</dt><dd><ul><li><code>packages/member/pyproject.toml (group 0)</code></li><li><code>uv.lock (group 0)</code></li></ul></dd></dl></template><template id="selector-detail-1"><h3>Selector details</h3><dl><dt>Selector</dt><dd><code>wf01-member extra cuda</code></dd><dt>Member</dt><dd>wf01-member</dd><dt>Declaration sources</dt><dd><ul><li><code>packages/member/pyproject.toml (group 0)</code></li><li><code>uv.lock (group 0)</code></li></ul></dd></dl></template><template id="edge-detail-0"><h3>Conflict details</h3><dl><dt>Selectors</dt><dd>wf01-member extra cpu ↔ wf01-member extra cuda</dd><dt>Declaration sources</dt><dd><ul><li><code>packages/member/pyproject.toml (group 0)</code></li><li><code>uv.lock (group 0)</code></li></ul></dd></dl></template>
+    </section>
+    <section class="panel" aria-labelledby="ranking-heading">
+      <h2 id="ranking-heading">Member contributions</h2>
+      <p class="muted">Attributed repeated raw bytes</p>
+      <p class="muted">No member contributions recorded.</p><p class="unattributed muted">Unattributed <strong>0 B</strong></p>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="groups-heading">
+    <h2 id="groups-heading">Conflict groups</h2>
+<div class="scroll" role="region" aria-label="Scrollable conflict group table" tabindex="0">
+  <table>
+    <caption>Group IDs are zero-based within each source file.</caption>
+    <thead><tr><th scope="col">Group ID</th><th scope="col">Selectors</th><th scope="col">Source file</th><th scope="col">Canonical signature</th><th scope="col">Raw bytes</th><th scope="col">Repeat ordinal</th></tr></thead>
+    <tbody><tr><th scope="row">0</th><td>wf01-member extra cpu, wf01-member extra cuda</td><td><code>packages/member/pyproject.toml</code></td><td><code>—</code></td><td>—</td><td>—</td></tr><tr><th scope="row">0</th><td>wf01-member extra cpu, wf01-member extra cuda</td><td><code>uv.lock</code></td><td><code>[{&quot;kind&quot;:&quot;extra&quot;,&quot;package&quot;:&quot;$MEMBER&quot;,&quot;value&quot;:&quot;cpu&quot;},{&quot;kind&quot;:&quot;extra&quot;,&quot;package&quot;:&quot;$MEMBER&quot;,&quot;value&quot;:&quot;cuda&quot;}]</code></td><td>100</td><td>0</td></tr></tbody>
+  </table>
+</div>
+  </section>
+  <div class="notes">
+    <section class="panel" aria-labelledby="count-heading">
+      <h2 id="count-heading">Counting activation sets</h2>
+      <dl class="facts">
+        <dt>Raw candidates (2<sup>V</sup>)</dt><dd>4</dd>
+        <dt>Independent-set count</dt><dd>3</dd>
+      </dl>
+      <p class="count-note">The compatible activation-set count is the number of independent sets in the declared conflict graph. The candidate subset count is the upper bound before conflicts are applied. Neither count measures uv resolver internal search nodes.</p>
+    </section>
+    <section class="panel" aria-labelledby="quality-heading">
+      <h2 id="quality-heading">Data quality and warnings</h2>
+      <dl class="facts">
+        <dt>Lock schema version</dt><dd>1</dd>
+        <dt>Raw byte spans</dt><dd>Available</dd>
+      </dl>
+      <p class="warnings">No warnings.</p>
+    </section>
+  </div>
+</main>
+<template id="report-json">{
+  &quot;attribution&quot;: {
+    &quot;members&quot;: [],
+    &quot;unattributed_bytes&quot;: 0
+  },
+  &quot;conflicts&quot;: {
+    &quot;count_status&quot;: &quot;EXACT&quot;,
+    &quot;group_count&quot;: 1,
+    &quot;raw_candidate_subsets&quot;: &quot;4&quot;,
+    &quot;selector_count&quot;: 2,
+    &quot;unique_edge_count&quot;: 1,
+    &quot;valid_activation_sets&quot;: &quot;3&quot;
+  },
+  &quot;inputs&quot;: {
+    &quot;lock_schema_version&quot;: 1,
+    &quot;pyproject_sha256&quot;: &quot;b336ecb9c3d567e9d84eee603df45b45cb4f2f65d2717f37be2f2e8c94a58a93&quot;,
+    &quot;uv_lock_sha256&quot;: &quot;7833808fbc4fb3595eede3df12a306eb35f37328c5387ccb24bcd8625a01fec3&quot;
+  },
+  &quot;lockfile&quot;: {
+    &quot;raw_bytes&quot;: 399,
+    &quot;repeated_group_bytes_canonical&quot;: 0,
+    &quot;repeated_group_bytes_raw&quot;: 0
+  },
+  &quot;schema&quot;: &quot;lockfanout.report/1&quot;,
+  &quot;tool_version&quot;: &quot;1.0.0&quot;,
+  &quot;warnings&quot;: [
+    &quot;The compatible activation-set count is the number of independent sets in the declared conflict graph. The candidate subset count is the upper bound before conflicts are applied. Neither count measures uv resolver internal search nodes.&quot;
+  ],
+  &quot;workspace&quot;: {
+    &quot;member_count&quot;: 2,
+    &quot;members&quot;: [
+      {
+        &quot;is_root&quot;: true,
+        &quot;normalized_name&quot;: &quot;wf01-root&quot;,
+        &quot;relative_path&quot;: &quot;.&quot;
+      },
+      {
+        &quot;is_root&quot;: false,
+        &quot;normalized_name&quot;: &quot;wf01-member&quot;,
+        &quot;relative_path&quot;: &quot;packages/member&quot;
+      }
+    ]
+  }
+}</template>
+<script>
+const graph = document.getElementById('conflict-graph');
+const filter = document.getElementById('member-filter');
+const bars = document.querySelectorAll('button[data-filter-member]');
+
+if (graph) {
+  const items = graph.querySelectorAll('[data-detail]');
+  const detail = document.getElementById('graph-details');
+  let selected = null;
+
+  function openDetails(item) {
+    if (selected) selected.classList.remove('is-selected');
+    selected = item;
+    selected.classList.add('is-selected');
+    const template = document.getElementById(item.dataset.detail);
+    detail.replaceChildren(template.content.cloneNode(true));
+  }
+
+  graph.addEventListener('click', event => {
+    const item = event.target.closest('[data-detail]');
+    if (item) openDetails(item);
+  });
+  graph.addEventListener('keydown', event => {
+    const item = event.target.closest('[data-detail]');
+    if (item && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      openDetails(item);
+    }
+  });
+
+  function highlightMember(member) {
+    filter.value = member;
+    for (const item of items) {
+      const related = item.dataset.member === member || item.dataset.otherMember === member;
+      item.classList.toggle('is-dimmed', member !== '' && !related);
+    }
+    for (const bar of bars) {
+      bar.setAttribute('aria-pressed', String(bar.dataset.filterMember === member));
+    }
+    document.getElementById('filter-status').textContent = member === ''
+      ? 'Showing all members.' : 'Highlighted ' + filter.selectedOptions[0].textContent + '.';
+  }
+
+  filter.addEventListener('change', () => highlightMember(filter.value));
+  for (const bar of bars) {
+    bar.addEventListener('click', () => {
+      const member = bar.dataset.filterMember;
+      highlightMember(filter.value === member ? '' : member);
+    });
+  }
+}
+
+document.getElementById('print-report').addEventListener('click', () => window.print());
+document.getElementById('download-report').addEventListener('click', () => {
+  const json = document.getElementById('report-json').content.textContent;
+  const url = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'lockfanout-report.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>

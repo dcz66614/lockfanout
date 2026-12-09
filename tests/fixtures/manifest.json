@@ -1,0 +1,606 @@
+[
+  {
+    "id": "WF01",
+    "description": "Existing experiment A. Root plus one member declaring K2. The matching lock declaration represents the same group. There are 2^2 = 4 subsets and 1 + 2 = 3 independent sets. The lock group is unique.",
+    "input_sha256": {
+      "packages/member/pyproject.toml": "61b8ff317262318da340a8aeddde2a8434ae580db62ebff86191822c4189ac4f",
+      "pyproject.toml": "b336ecb9c3d567e9d84eee603df45b45cb4f2f65d2717f37be2f2e8c94a58a93",
+      "uv.lock": "7833808fbc4fb3595eede3df12a306eb35f37328c5387ccb24bcd8625a01fec3"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 2,
+      "group_count": 1,
+      "selector_count": 2,
+      "unique_edge_count": 1,
+      "raw_candidate_subsets": "4",
+      "valid_activation_sets": "3",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 399,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF02",
+    "description": "Conflict-free workspace with one active member and one excluded project. An optional extra by itself adds no selector. No groups or edges, so only the empty set counts and the lock repeats nothing.",
+    "input_sha256": {
+      "pyproject.toml": "72023fe215c60a0e5fe95862a0162d69bc9787c2b1a087d689f8ca6f882df999",
+      "tools/archive/pyproject.toml": "d1ff63dd877cb56dedc8e8297f6ff9f671b147625f63b83fbc0729b0a04a394e",
+      "tools/live/pyproject.toml": "eb4781772be7f53ad51def2674e8ff1a1c234c2ded2dd1f2909df1b253ed418c",
+      "uv.lock": "bae21f6c23a0a9985864b3aaa58543318b5620bcaf5ab320bf085dd97cbf1caa"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 2,
+      "group_count": 0,
+      "selector_count": 0,
+      "unique_edge_count": 0,
+      "raw_candidate_subsets": "1",
+      "valid_activation_sets": "1",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 217,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF03",
+    "description": "Experiment A with two passive projects in different directory trees. A root group on two dependency-group selectors gives K2, with 2^2 = 4 subsets and 3 independent sets. The lock group is unique.",
+    "input_sha256": {
+      "apps/agent/pyproject.toml": "0c2e9177c84223a982c50560a26e39ef0628817dd8a083e95ebde24180cccd0e",
+      "libs/shared/core/pyproject.toml": "fca52d8c554ee0dca28ff993072bdfd2554bf1687114b7c739be48f77dee8f1d",
+      "pyproject.toml": "0e39082724bdc635e9e4ce4bbdc3d4901d9322c4a66120f6c2fbbebd65163727",
+      "uv.lock": "a99b5d26b45ddc66706ae1930a6fd57a2ea296a1c6f1699c10c12f3a4ff39e08"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 3,
+      "group_count": 1,
+      "selector_count": 2,
+      "unique_edge_count": 1,
+      "raw_candidate_subsets": "4",
+      "valid_activation_sets": "3",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 433,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF04",
+    "description": "Experiment B. Both groups belong to the root and name distinct selectors of different kinds, with a deeply nested passive member. Two disjoint edges give 2^4 = 16 subsets and 3^2 = 9 independent sets. The lock signatures differ.",
+    "input_sha256": {
+      "extensions/nested/plugin/pyproject.toml": "46e5d58a47e39268b5577ed274ea4fc3fe8ab23dcd31b8cb93abfc29d8ed1a66",
+      "pyproject.toml": "c94a6886c9a8df861640a59c7f5e778e2a23f20a6774acb29234dd87d10e5ea0",
+      "uv.lock": "bec65347054e0b0ce91d7614a7bfb15a415624abef642dbb7a310d0c3a99ee3d"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 2,
+      "group_count": 2,
+      "selector_count": 4,
+      "unique_edge_count": 2,
+      "raw_candidate_subsets": "16",
+      "valid_activation_sets": "9",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 456,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF05",
+    "description": "Three overlapping pairs in the compute member form K1,3. The root has a singleton dependency-group declaration, creating an isolated vertex. There are 2^5 = 32 subsets and (2^3 + 1) * 2 = 18 independent sets. Each lock signature is unique.",
+    "input_sha256": {
+      "pyproject.toml": "ed0b8142753bc0c0c1dc7e7e3a44268c7c85167d6d0c203fb4587a3bb9b7504f",
+      "uv.lock": "cf85e7c74bb7071081864aba71de0a248d7630c3f2b9e1586cd8fde3420f4b3d",
+      "workers/compute/pyproject.toml": "6a5e6a6e86b597490cd84acc8eeccc77e0004b269f83b96ca78d3573c3494126"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 2,
+      "group_count": 4,
+      "selector_count": 5,
+      "unique_edge_count": 3,
+      "raw_candidate_subsets": "32",
+      "valid_activation_sets": "18",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 579,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF06",
+    "description": "Experiment C. Two sibling members each declare the same pair of extras, making two disjoint edges with 16 subsets and 9 independent sets. The second lock group reverses selector order. An independent bytes.find of its literal bracketed UTF-8 text locates offsets [167, 256), giving 89 raw bytes. The sorted compact UTF-8 JSON signature with the package replaced by $MEMBER is 104 bytes. All 89 raw bytes go to repeat-beta.",
+    "input_sha256": {
+      "addons/alpha/pyproject.toml": "72c2c81f2096945b6d42dd796db0394f5a3379159149fb28674bc18442eba84d",
+      "addons/beta/pyproject.toml": "6b204704653082bbbcb094e382c81e4ef09887ccbd5301aca52ff934e21ed820",
+      "pyproject.toml": "a7fa961c9f7f902d1a29401ef79e287651bc189b52b1e9ec184884de3300ecf1",
+      "uv.lock": "a5997ca442ffc8bd0c6ae3a9467e50e73c10371f37a365b28e3911def906fdb3"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 3,
+      "group_count": 2,
+      "selector_count": 4,
+      "unique_edge_count": 2,
+      "raw_candidate_subsets": "16",
+      "valid_activation_sets": "9",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 519,
+      "repeated_group_bytes_raw": 89,
+      "repeated_group_bytes_canonical": 104,
+      "attribution_total": 89,
+      "member_attribution": [
+        {
+          "name": "repeat-beta",
+          "bytes": 89
+        }
+      ],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF07",
+    "description": "A member declares a cross-member edge from a whole-package selector for a sibling to its own dependency-group selector. The two vertices have 4 subsets and 3 independent sets. The lock group is unique.",
+    "input_sha256": {
+      "engines/worker/pyproject.toml": "100c8984361d3294f8eb5747c4494714f757d264c37dd0053c16d64c742ef5c2",
+      "pyproject.toml": "71eab277968e9cedbf21fc6465487a50336be10512f326150b9a59d47fae107c",
+      "services/api/pyproject.toml": "7a4ef82904140dafcc1e2b29e6de48b7d4da48387132c94d58cd9acd525f1fb1",
+      "uv.lock": "a3bc6bfd6386f6bfccd28d1f04b5b9d286093e65d88d72e48cd7dd587d23fcc7"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 3,
+      "group_count": 1,
+      "selector_count": 2,
+      "unique_edge_count": 1,
+      "raw_candidate_subsets": "4",
+      "valid_activation_sets": "3",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 407,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF08",
+    "description": "Experiment D. The second selector in the CLI member's first group explicitly names a nonexistent workspace package. Validation fails at that selector and produces no report.",
+    "input_sha256": {
+      "clients/cli/pyproject.toml": "6738c0a5e4d8cb46c88a4a3c7647106eacbe9adaf026a954e5d5ccfedb818091",
+      "pyproject.toml": "9f6509cacc2bff2d82e64e5af8ace62b578e2fad5bb3e38d4f7bc990d2a12af1",
+      "uv.lock": "a54dd98d1f6ad304984c30ae2bdc1780c56dbf7b59ebf27368fbdf1d8c7b41d1"
+    },
+    "expected": {
+      "outcome": "INPUT_ERROR",
+      "error_contains": "clients/cli/pyproject.toml: tool.uv.conflicts[0][1].package: unknown workspace package 'missing-target'",
+      "warnings": null,
+      "member_count": null,
+      "group_count": null,
+      "selector_count": null,
+      "unique_edge_count": null,
+      "raw_candidate_subsets": null,
+      "valid_activation_sets": null,
+      "count_status": null,
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": null,
+      "member_attribution": null,
+      "unattributed_bytes": null
+    }
+  },
+  {
+    "id": "WF09",
+    "description": "The root is valid and uv.lock declares version 99, outside the supported schema. Analysis fails before producing metrics.",
+    "input_sha256": {
+      "pyproject.toml": "55ac6e5541725b0ad7ddd9b60470c465d04c523659ffcae0cf52c5bcd41e75bb",
+      "uv.lock": "943f36976831226d9a8dbf8466ebcc4e5fddbb2520535135189b6d93e75f809e"
+    },
+    "expected": {
+      "outcome": "UNSUPPORTED_LOCK_SCHEMA",
+      "error_contains": "uv.lock: unsupported uv.lock version 99",
+      "warnings": null,
+      "member_count": null,
+      "group_count": null,
+      "selector_count": null,
+      "unique_edge_count": null,
+      "raw_candidate_subsets": null,
+      "valid_activation_sets": null,
+      "count_status": null,
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": null,
+      "member_attribution": null,
+      "unattributed_bytes": null
+    }
+  },
+  {
+    "id": "WF10",
+    "description": "One connected subdivided star has 17 arms x_i--y_i--hub. The 17 singleton declarations put all x_i first without adding edges. The 34 edge groups give 51 groups, 35 vertices, 34 edges and 2^35 subsets. After deciding the x_i, the hub remains and every subset of the y_i is reachable, yielding at least 2^17 distinct states in this component and exceeding the 100,000-state budget. The exact result is unavailable under the budget. The lock signatures are all unique.",
+    "input_sha256": {
+      "pyproject.toml": "3c888c048d72e9daaacb004319f1bda41fd8e0460d605422a383192ae92ad470",
+      "uv.lock": "49a231504edae383b40f0d834f54216dd5c1ac6fd23d1f5c5b795b7b6c613b03"
+    },
+    "expected": {
+      "outcome": "COUNT_LIMIT_REACHED",
+      "error_contains": null,
+      "warnings": [
+        "COUNT_LIMIT_REACHED"
+      ],
+      "member_count": 1,
+      "group_count": 51,
+      "selector_count": 35,
+      "unique_edge_count": 34,
+      "raw_candidate_subsets": "34359738368",
+      "valid_activation_sets": null,
+      "count_status": "COUNT_LIMIT_REACHED",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 4499,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF11",
+    "description": "Explicitly empty workspace member list. The root is the sole reported project. No declarations means zero vertices and edges, one candidate and one independent set. The lock contains no groups.",
+    "input_sha256": {
+      "pyproject.toml": "a6847caa391eda4330bbc26877f1a49ccb6c9448c0ee2c54213799d3cac4894a",
+      "uv.lock": "5ce4994e468c3f4860ec2749fa0dc1e24747f381ea3da3188738bffdca46004e"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 1,
+      "group_count": 0,
+      "selector_count": 0,
+      "unique_edge_count": 0,
+      "raw_candidate_subsets": "1",
+      "valid_activation_sets": "1",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 130,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF12",
+    "description": "One non-root member declares one group of three extras. Its K3 has three edges, 2^3 = 8 subsets and 1 + 3 = 4 independent sets. The lock group is unique.",
+    "input_sha256": {
+      "plugins/formatter/pyproject.toml": "5b13dcc2d10597aae5ce68916b63820f44866a16d1b0f9415c61abac7cf6cd87",
+      "pyproject.toml": "8fdbaa161af3d5a8eaae2ba842ef75ee690070366feae9cb4139da06bd1a97ec",
+      "uv.lock": "c68d0ad4d05e0b7974d44006613d644b5cec9c04912bf9d6ab1daa2c41e112f4"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 2,
+      "group_count": 1,
+      "selector_count": 3,
+      "unique_edge_count": 3,
+      "raw_candidate_subsets": "8",
+      "valid_activation_sets": "4",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 395,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF13",
+    "description": "The root's first selector sets both group and extra. This violates selector shape validation, so there is no report.",
+    "input_sha256": {
+      "pyproject.toml": "ad32cae0b585698ab559558374f7fe0abf8d5aaf86926cfad64aa6dce39a2c27",
+      "uv.lock": "4fba4a6decc301e728dddcd3a645c04d4f096fad10d164c6d33e31c8e751e091"
+    },
+    "expected": {
+      "outcome": "INPUT_ERROR",
+      "error_contains": "pyproject.toml: tool.uv.conflicts[0][0]: selector cannot contain both extra and group",
+      "warnings": null,
+      "member_count": null,
+      "group_count": null,
+      "selector_count": null,
+      "unique_edge_count": null,
+      "raw_candidate_subsets": null,
+      "valid_activation_sets": null,
+      "count_status": null,
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": null,
+      "member_attribution": null,
+      "unattributed_bytes": null
+    }
+  },
+  {
+    "id": "WF14",
+    "description": "Shared.Core and shared_core both normalize to shared-core. Discovery rejects the second project with both paths in its diagnostic and returns no report.",
+    "input_sha256": {
+      "members/first/pyproject.toml": "3465da3e44975ef81728c6ddf7ec34e9d82805b2dfe1e26737a016203da90172",
+      "members/second/pyproject.toml": "00a27b169d2f7ab150f1512761da38c19e978f07206ea8b8eb618b35b3e85626",
+      "pyproject.toml": "65d254056a52a3dc20901ed75383e1355d4094b5d187a9a85c7eedae2bb3de76",
+      "uv.lock": "2b9412e2257bc9f9030dec29ec7ad4387946160bdb31c0307dbf9ae109d233cd"
+    },
+    "expected": {
+      "outcome": "INPUT_ERROR",
+      "error_contains": "members/second/pyproject.toml: duplicate normalized project name 'shared-core' (also declared in members/first/pyproject.toml)",
+      "warnings": null,
+      "member_count": null,
+      "group_count": null,
+      "selector_count": null,
+      "unique_edge_count": null,
+      "raw_candidate_subsets": null,
+      "valid_activation_sets": null,
+      "count_status": null,
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": null,
+      "member_attribution": null,
+      "unattributed_bytes": null
+    }
+  },
+  {
+    "id": "WF15",
+    "description": "The member glob begins with a parent traversal and points at a sibling fixture. Containment must reject the parent traversal before reading the target project, so there is no report.",
+    "input_sha256": {
+      "pyproject.toml": "ef069d0cec71cfebdd53d66601b86463b9604adc5f9332003ba37c52d785ad0f",
+      "uv.lock": "403f46f86ad4713675167985effe7dfb2e77b97a3de9f992cc71ce4338794d85"
+    },
+    "expected": {
+      "outcome": "INPUT_ERROR",
+      "error_contains": "WF15/..: resolves outside the workspace root",
+      "warnings": null,
+      "member_count": null,
+      "group_count": null,
+      "selector_count": null,
+      "unique_edge_count": null,
+      "raw_candidate_subsets": null,
+      "valid_activation_sets": null,
+      "count_status": null,
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": null,
+      "member_attribution": null,
+      "unattributed_bytes": null
+    }
+  },
+  {
+    "id": "WF16",
+    "description": "CRLF lockfile with a bracket in an inline comment and a nested conflicts decoy. Two cross-member groups share the root selector, giving P3 with 8 subsets and 5 independent sets (4 without the center and 1 with it). Independent bytes.find on the literal second group including three CRLF pairs locates [171, 298), or 127 raw bytes. The sorted compact signature is 106 UTF-8 bytes. One selector per owner splits the raw bytes 63 each plus one to crlf-addon-b, the first owner alphabetically.",
+    "input_sha256": {
+      "addons/a/pyproject.toml": "80e297cfca137ff6174ee5effba5b77651780a711cc65ece6c0af40f5fc09448",
+      "addons/b/pyproject.toml": "af47fecdb25b9e170a78265fb86deafd529857abc01447a9abfe615cac5af15a",
+      "pyproject.toml": "3447ff471fd88ffc8bf5f49cadd0ce53cbc8cc3745da4874fe954a0e1e01ffd6",
+      "uv.lock": "80b03f835e8fe636bbc2e4289cf2b406e4b7a766f491fdab372611c7042d311b"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 3,
+      "group_count": 2,
+      "selector_count": 3,
+      "unique_edge_count": 2,
+      "raw_candidate_subsets": "8",
+      "valid_activation_sets": "5",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 614,
+      "repeated_group_bytes_raw": 127,
+      "repeated_group_bytes_canonical": 106,
+      "attribution_total": 127,
+      "member_attribution": [
+        {
+          "name": "crlf-addon-b",
+          "bytes": 64
+        },
+        {
+          "name": "crlf-core",
+          "bytes": 63
+        }
+      ],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF17",
+    "description": "Member directories café and 東京 contain projects with PEP 503-compatible package identifiers and the same Unicode extra café-東京. Two singleton groups give two isolated vertices and all 2^2 = 4 subsets are independent. Independent bytes.find of the second bracketed group locates [127, 179), or 52 UTF-8 bytes for 47 characters. The compact signature is 61 UTF-8 bytes. All 52 raw bytes go to utf8-tokyo.",
+    "input_sha256": {
+      "modules/café/pyproject.toml": "e68874fec0bc77e1e5654763c0a36d94bbb5708dd712ca75a5751019c45ef3c2",
+      "modules/東京/pyproject.toml": "8a020e83225b56eea20e2b7639d743a5e185d892563caff9e7e5291e3be7326b",
+      "pyproject.toml": "6bf86e2332bb03da6c3f8d34a476d0e28d312e229ffc10795073f6f71ab0c4ec",
+      "uv.lock": "d5a96246bad74260444d99bc0cf4d6fdcb8e7e82186d6d5a2496d7b0e40ab73d"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 3,
+      "group_count": 2,
+      "selector_count": 2,
+      "unique_edge_count": 0,
+      "raw_candidate_subsets": "4",
+      "valid_activation_sets": "4",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 440,
+      "repeated_group_bytes_raw": 52,
+      "repeated_group_bytes_canonical": 61,
+      "attribution_total": 52,
+      "member_attribution": [
+        {
+          "name": "utf8-tokyo",
+          "bytes": 52
+        }
+      ],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF18",
+    "description": "Twenty non-root members and the root. Each member declares one K4 with distinct mode names, yielding 20 disjoint clusters, 80 vertices and 20 * 6 = 120 edges. There are 2^80 candidate subsets and 5^20 independent sets. Distinct modes give unique lock signatures.",
+    "input_sha256": {
+      "clusters/01/pyproject.toml": "ba0c1ca2506b375426d8fe70555194d1f63607ea707d6b1e443258fa4b67b347",
+      "clusters/02/pyproject.toml": "a9dfc23cb487ee5b658e0ec89bd996c1207b7df752a49b395768c33f39343f71",
+      "clusters/03/pyproject.toml": "1bba7b86269ce4243158e5e442daf317d5fc9dba5be2c54da5060f9a7115e836",
+      "clusters/04/pyproject.toml": "867e50ed40d6abd08b3a511cdd1da912c96a76ae8bfdade2410cb63b8a2b5a83",
+      "clusters/05/pyproject.toml": "2256738bd70147e449d36b2f4d1be93e9909c7d2b2a83adbccd7ea06e5f8736d",
+      "clusters/06/pyproject.toml": "d523fd0eb2f6323f6f19cdc8522ef7e064aaa62ba2d656efe939b64a6e7f4071",
+      "clusters/07/pyproject.toml": "e25e7a3fb9a6e022e19337eef70d74864960b4cd933cc5eab54dd920ff5509bd",
+      "clusters/08/pyproject.toml": "3263776bee0a39821da3105d5df23812b71daf7390fb0e981cfa05ac65845e47",
+      "clusters/09/pyproject.toml": "755be6ff9e3f72b57eeefe0d82559d16f73c33855555eb290a6df6f3f2d7ec78",
+      "clusters/10/pyproject.toml": "e8aba73a557145586438fcf9cec8c26e21e5ad04ef71facf59108963f3a8c2d4",
+      "clusters/11/pyproject.toml": "cd8cc749beda7419cb781a76da8438ff66eb30dbd6ead5fb516b02527ec052b6",
+      "clusters/12/pyproject.toml": "bb1c8a6483742693af8346dbe3ba5944b6f9804c621034b6596d1348644bfe80",
+      "clusters/13/pyproject.toml": "4047c2c0b92c0a367a1c387d9b784beab65a564b5cc523f61583ddb708dd182a",
+      "clusters/14/pyproject.toml": "fbff032a8d81e74fd4411eed898e61b94a8569b0c65c577aad9a0ab11cb2da5c",
+      "clusters/15/pyproject.toml": "74ee753177e303601911ea092ddf6bf8161fe0c515890d44860af5000dafa465",
+      "clusters/16/pyproject.toml": "725c7a9301ab2ddeea095289e1586282c1aa8e41ab19448c6431ab36563c4092",
+      "clusters/17/pyproject.toml": "8dd8f64ecf854a374f38c07854fa1980473fbd8422a5d6d1a4997cf2c04ac0fb",
+      "clusters/18/pyproject.toml": "085de9132024d39539514aa446bf7ea8079fb0c3f2462d1cee6045caef714400",
+      "clusters/19/pyproject.toml": "ce762dfed460754124571956955166f372dbb7b06f0b3715ee5644944d393110",
+      "clusters/20/pyproject.toml": "9762d58aa4450610f2d4e153745627397f9c1e87ec0181e51901bc6a2daa0606",
+      "pyproject.toml": "3117dfaa9126d73f235d1017a989795286fd7d683a8852e9933392f9f76e76bd",
+      "uv.lock": "507bbe450111239b745144569b0c2de1efe4d405e78d9b46e7df61b65ef87f93"
+    },
+    "expected": {
+      "outcome": "ok",
+      "error_contains": null,
+      "warnings": [],
+      "member_count": 21,
+      "group_count": 20,
+      "selector_count": 80,
+      "unique_edge_count": 120,
+      "raw_candidate_subsets": "1208925819614629174706176",
+      "valid_activation_sets": "95367431640625",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 5948,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF19",
+    "description": "uv.lock is absent. The root's four declared pairs form C4 with 2^4 = 16 subsets and 7 independent sets (one empty, four singleton, two opposite pairs). The lock fields are null, attribution is empty and analysis warns.",
+    "input_sha256": {
+      "pyproject.toml": "63a60f81a0544a1450e9f47d1c295785303488bd07b5a51a39ac5c7c60575731"
+    },
+    "expected": {
+      "outcome": "uv.lock is absent. Lockfile byte measurements are unavailable.",
+      "error_contains": null,
+      "warnings": [
+        "uv.lock is absent. Lockfile byte measurements are unavailable."
+      ],
+      "member_count": 1,
+      "group_count": 4,
+      "selector_count": 4,
+      "unique_edge_count": 4,
+      "raw_candidate_subsets": "16",
+      "valid_activation_sets": "7",
+      "count_status": "EXACT",
+      "lock_schema_version": null,
+      "lockfile_raw_bytes": null,
+      "repeated_group_bytes_raw": null,
+      "repeated_group_bytes_canonical": null,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  },
+  {
+    "id": "WF20",
+    "description": "The member pyproject declares a triangle, while the lock contributes one edge from a triangle vertex to a fourth vertex. The two distinct groups form a four-vertex graph with four edges and 16 subsets. Excluding the leaf allows 4 independent sets, including it allows 3, for 7 total. The sole lock group cannot repeat. One group appears only in each source.",
+    "input_sha256": {
+      "packages/controller/pyproject.toml": "61db0fb67c8f674a732c23f2d0d96c7f9892e9d08532d89c24b064c00fcda94e",
+      "pyproject.toml": "bb80f9ef54528b63240ae41c61ecf2dab9b9197ac6153b1cdcc68387127f9808",
+      "uv.lock": "b8cd273681d95a8694f02deafe5e90e9a84694eaddffebcdc41da4f500f3daab"
+    },
+    "expected": {
+      "outcome": "Conflict groups differ between pyproject.toml and uv.lock (1 pyproject-only, 1 lockfile-only).",
+      "error_contains": null,
+      "warnings": [
+        "Conflict groups differ between pyproject.toml and uv.lock (1 pyproject-only, 1 lockfile-only)."
+      ],
+      "member_count": 2,
+      "group_count": 2,
+      "selector_count": 4,
+      "unique_edge_count": 4,
+      "raw_candidate_subsets": "16",
+      "valid_activation_sets": "7",
+      "count_status": "EXACT",
+      "lock_schema_version": 1,
+      "lockfile_raw_bytes": 339,
+      "repeated_group_bytes_raw": 0,
+      "repeated_group_bytes_canonical": 0,
+      "attribution_total": 0,
+      "member_attribution": [],
+      "unattributed_bytes": 0
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[project]
+name = "cross-engine"
+version = "0.1.0"
+
+[dependency-groups]
+"bench" = []
+
+[tool.uv]
+conflicts = [
+    [{ package = "cross-api" }, { package = "cross-engine", group = "bench" }],
+]

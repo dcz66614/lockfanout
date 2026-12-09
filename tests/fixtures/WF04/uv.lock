@@ -1,0 +1,17 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "two-edge-root", extra = "fast" }, { package = "two-edge-root", extra = "safe" }],
+    [{ package = "two-edge-root", group = "check" }, { package = "two-edge-root", group = "ship" }],
+]
+
+[[package]]
+name = "two-edge-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "two-edge-plugin"
+version = "0.1.0"
+source = { virtual = "extensions/nested/plugin" }

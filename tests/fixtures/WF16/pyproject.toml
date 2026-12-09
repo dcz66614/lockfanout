@@ -1,0 +1,15 @@
+[project]
+name = "crlf-core"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"base" = []
+
+[tool.uv]
+conflicts = [
+    [{ package = "crlf-core", extra = "base" }, { package = "crlf-addon-a", extra = "addon" }],
+    [{ package = "crlf-core", extra = "base" }, { package = "crlf-addon-b", extra = "addon" }],
+]
+
+[tool.uv.workspace]
+members = ["addons/*"]

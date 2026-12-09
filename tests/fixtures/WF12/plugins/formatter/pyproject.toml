@@ -1,0 +1,13 @@
+[project]
+name = "clique-plugin"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"basic" = []
+"full" = []
+"minimal" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "basic" }, { extra = "full" }, { extra = "minimal" }],
+]

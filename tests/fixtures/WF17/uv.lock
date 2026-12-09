@@ -1,0 +1,22 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "utf8-cafe", extra = "café-東京" }],
+    [{ package = "utf8-tokyo", extra = "café-東京" }],
+]
+
+[[package]]
+name = "utf8-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "utf8-cafe"
+version = "0.1.0"
+source = { virtual = "modules/café" }
+
+[[package]]
+name = "utf8-tokyo"
+version = "0.1.0"
+source = { virtual = "modules/東京" }

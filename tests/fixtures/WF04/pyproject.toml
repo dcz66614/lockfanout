@@ -1,0 +1,20 @@
+[project]
+name = "two-edge-root"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"fast" = []
+"safe" = []
+
+[dependency-groups]
+"check" = []
+"ship" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "fast" }, { extra = "safe" }],
+    [{ group = "check" }, { group = "ship" }],
+]
+
+[tool.uv.workspace]
+members = ["extensions/**/*"]

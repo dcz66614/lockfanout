@@ -1,0 +1,95 @@
+[project]
+name = "budget-root"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"left-01" = []
+"left-02" = []
+"left-03" = []
+"left-04" = []
+"left-05" = []
+"left-06" = []
+"left-07" = []
+"left-08" = []
+"left-09" = []
+"left-10" = []
+"left-11" = []
+"left-12" = []
+"left-13" = []
+"left-14" = []
+"left-15" = []
+"left-16" = []
+"left-17" = []
+"right-01" = []
+"right-02" = []
+"right-03" = []
+"right-04" = []
+"right-05" = []
+"right-06" = []
+"right-07" = []
+"right-08" = []
+"right-09" = []
+"right-10" = []
+"right-11" = []
+"right-12" = []
+"right-13" = []
+"right-14" = []
+"right-15" = []
+"right-16" = []
+"right-17" = []
+"hub" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "left-01" }],
+    [{ extra = "left-02" }],
+    [{ extra = "left-03" }],
+    [{ extra = "left-04" }],
+    [{ extra = "left-05" }],
+    [{ extra = "left-06" }],
+    [{ extra = "left-07" }],
+    [{ extra = "left-08" }],
+    [{ extra = "left-09" }],
+    [{ extra = "left-10" }],
+    [{ extra = "left-11" }],
+    [{ extra = "left-12" }],
+    [{ extra = "left-13" }],
+    [{ extra = "left-14" }],
+    [{ extra = "left-15" }],
+    [{ extra = "left-16" }],
+    [{ extra = "left-17" }],
+    [{ extra = "left-01" }, { extra = "right-01" }],
+    [{ extra = "left-02" }, { extra = "right-02" }],
+    [{ extra = "left-03" }, { extra = "right-03" }],
+    [{ extra = "left-04" }, { extra = "right-04" }],
+    [{ extra = "left-05" }, { extra = "right-05" }],
+    [{ extra = "left-06" }, { extra = "right-06" }],
+    [{ extra = "left-07" }, { extra = "right-07" }],
+    [{ extra = "left-08" }, { extra = "right-08" }],
+    [{ extra = "left-09" }, { extra = "right-09" }],
+    [{ extra = "left-10" }, { extra = "right-10" }],
+    [{ extra = "left-11" }, { extra = "right-11" }],
+    [{ extra = "left-12" }, { extra = "right-12" }],
+    [{ extra = "left-13" }, { extra = "right-13" }],
+    [{ extra = "left-14" }, { extra = "right-14" }],
+    [{ extra = "left-15" }, { extra = "right-15" }],
+    [{ extra = "left-16" }, { extra = "right-16" }],
+    [{ extra = "left-17" }, { extra = "right-17" }],
+    [{ extra = "right-01" }, { extra = "hub" }],
+    [{ extra = "right-02" }, { extra = "hub" }],
+    [{ extra = "right-03" }, { extra = "hub" }],
+    [{ extra = "right-04" }, { extra = "hub" }],
+    [{ extra = "right-05" }, { extra = "hub" }],
+    [{ extra = "right-06" }, { extra = "hub" }],
+    [{ extra = "right-07" }, { extra = "hub" }],
+    [{ extra = "right-08" }, { extra = "hub" }],
+    [{ extra = "right-09" }, { extra = "hub" }],
+    [{ extra = "right-10" }, { extra = "hub" }],
+    [{ extra = "right-11" }, { extra = "hub" }],
+    [{ extra = "right-12" }, { extra = "hub" }],
+    [{ extra = "right-13" }, { extra = "hub" }],
+    [{ extra = "right-14" }, { extra = "hub" }],
+    [{ extra = "right-15" }, { extra = "hub" }],
+    [{ extra = "right-16" }, { extra = "hub" }],
+    [{ extra = "right-17" }, { extra = "hub" }],
+]

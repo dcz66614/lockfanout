@@ -1,0 +1,130 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "cluster-01", extra = "mode-01-a" }, { package = "cluster-01", extra = "mode-01-b" }, { package = "cluster-01", extra = "mode-01-c" }, { package = "cluster-01", extra = "mode-01-d" }],
+    [{ package = "cluster-02", extra = "mode-02-a" }, { package = "cluster-02", extra = "mode-02-b" }, { package = "cluster-02", extra = "mode-02-c" }, { package = "cluster-02", extra = "mode-02-d" }],
+    [{ package = "cluster-03", extra = "mode-03-a" }, { package = "cluster-03", extra = "mode-03-b" }, { package = "cluster-03", extra = "mode-03-c" }, { package = "cluster-03", extra = "mode-03-d" }],
+    [{ package = "cluster-04", extra = "mode-04-a" }, { package = "cluster-04", extra = "mode-04-b" }, { package = "cluster-04", extra = "mode-04-c" }, { package = "cluster-04", extra = "mode-04-d" }],
+    [{ package = "cluster-05", extra = "mode-05-a" }, { package = "cluster-05", extra = "mode-05-b" }, { package = "cluster-05", extra = "mode-05-c" }, { package = "cluster-05", extra = "mode-05-d" }],
+    [{ package = "cluster-06", extra = "mode-06-a" }, { package = "cluster-06", extra = "mode-06-b" }, { package = "cluster-06", extra = "mode-06-c" }, { package = "cluster-06", extra = "mode-06-d" }],
+    [{ package = "cluster-07", extra = "mode-07-a" }, { package = "cluster-07", extra = "mode-07-b" }, { package = "cluster-07", extra = "mode-07-c" }, { package = "cluster-07", extra = "mode-07-d" }],
+    [{ package = "cluster-08", extra = "mode-08-a" }, { package = "cluster-08", extra = "mode-08-b" }, { package = "cluster-08", extra = "mode-08-c" }, { package = "cluster-08", extra = "mode-08-d" }],
+    [{ package = "cluster-09", extra = "mode-09-a" }, { package = "cluster-09", extra = "mode-09-b" }, { package = "cluster-09", extra = "mode-09-c" }, { package = "cluster-09", extra = "mode-09-d" }],
+    [{ package = "cluster-10", extra = "mode-10-a" }, { package = "cluster-10", extra = "mode-10-b" }, { package = "cluster-10", extra = "mode-10-c" }, { package = "cluster-10", extra = "mode-10-d" }],
+    [{ package = "cluster-11", extra = "mode-11-a" }, { package = "cluster-11", extra = "mode-11-b" }, { package = "cluster-11", extra = "mode-11-c" }, { package = "cluster-11", extra = "mode-11-d" }],
+    [{ package = "cluster-12", extra = "mode-12-a" }, { package = "cluster-12", extra = "mode-12-b" }, { package = "cluster-12", extra = "mode-12-c" }, { package = "cluster-12", extra = "mode-12-d" }],
+    [{ package = "cluster-13", extra = "mode-13-a" }, { package = "cluster-13", extra = "mode-13-b" }, { package = "cluster-13", extra = "mode-13-c" }, { package = "cluster-13", extra = "mode-13-d" }],
+    [{ package = "cluster-14", extra = "mode-14-a" }, { package = "cluster-14", extra = "mode-14-b" }, { package = "cluster-14", extra = "mode-14-c" }, { package = "cluster-14", extra = "mode-14-d" }],
+    [{ package = "cluster-15", extra = "mode-15-a" }, { package = "cluster-15", extra = "mode-15-b" }, { package = "cluster-15", extra = "mode-15-c" }, { package = "cluster-15", extra = "mode-15-d" }],
+    [{ package = "cluster-16", extra = "mode-16-a" }, { package = "cluster-16", extra = "mode-16-b" }, { package = "cluster-16", extra = "mode-16-c" }, { package = "cluster-16", extra = "mode-16-d" }],
+    [{ package = "cluster-17", extra = "mode-17-a" }, { package = "cluster-17", extra = "mode-17-b" }, { package = "cluster-17", extra = "mode-17-c" }, { package = "cluster-17", extra = "mode-17-d" }],
+    [{ package = "cluster-18", extra = "mode-18-a" }, { package = "cluster-18", extra = "mode-18-b" }, { package = "cluster-18", extra = "mode-18-c" }, { package = "cluster-18", extra = "mode-18-d" }],
+    [{ package = "cluster-19", extra = "mode-19-a" }, { package = "cluster-19", extra = "mode-19-b" }, { package = "cluster-19", extra = "mode-19-c" }, { package = "cluster-19", extra = "mode-19-d" }],
+    [{ package = "cluster-20", extra = "mode-20-a" }, { package = "cluster-20", extra = "mode-20-b" }, { package = "cluster-20", extra = "mode-20-c" }, { package = "cluster-20", extra = "mode-20-d" }],
+]
+
+[[package]]
+name = "cluster-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "cluster-01"
+version = "0.1.0"
+source = { virtual = "clusters/01" }
+
+[[package]]
+name = "cluster-02"
+version = "0.1.0"
+source = { virtual = "clusters/02" }
+
+[[package]]
+name = "cluster-03"
+version = "0.1.0"
+source = { virtual = "clusters/03" }
+
+[[package]]
+name = "cluster-04"
+version = "0.1.0"
+source = { virtual = "clusters/04" }
+
+[[package]]
+name = "cluster-05"
+version = "0.1.0"
+source = { virtual = "clusters/05" }
+
+[[package]]
+name = "cluster-06"
+version = "0.1.0"
+source = { virtual = "clusters/06" }
+
+[[package]]
+name = "cluster-07"
+version = "0.1.0"
+source = { virtual = "clusters/07" }
+
+[[package]]
+name = "cluster-08"
+version = "0.1.0"
+source = { virtual = "clusters/08" }
+
+[[package]]
+name = "cluster-09"
+version = "0.1.0"
+source = { virtual = "clusters/09" }
+
+[[package]]
+name = "cluster-10"
+version = "0.1.0"
+source = { virtual = "clusters/10" }
+
+[[package]]
+name = "cluster-11"
+version = "0.1.0"
+source = { virtual = "clusters/11" }
+
+[[package]]
+name = "cluster-12"
+version = "0.1.0"
+source = { virtual = "clusters/12" }
+
+[[package]]
+name = "cluster-13"
+version = "0.1.0"
+source = { virtual = "clusters/13" }
+
+[[package]]
+name = "cluster-14"
+version = "0.1.0"
+source = { virtual = "clusters/14" }
+
+[[package]]
+name = "cluster-15"
+version = "0.1.0"
+source = { virtual = "clusters/15" }
+
+[[package]]
+name = "cluster-16"
+version = "0.1.0"
+source = { virtual = "clusters/16" }
+
+[[package]]
+name = "cluster-17"
+version = "0.1.0"
+source = { virtual = "clusters/17" }
+
+[[package]]
+name = "cluster-18"
+version = "0.1.0"
+source = { virtual = "clusters/18" }
+
+[[package]]
+name = "cluster-19"
+version = "0.1.0"
+source = { virtual = "clusters/19" }
+
+[[package]]
+name = "cluster-20"
+version = "0.1.0"
+source = { virtual = "clusters/20" }

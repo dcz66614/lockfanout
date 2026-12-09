@@ -1,0 +1,325 @@
+TASK_ID: P042-T001
+Project: LockFanout
+Product contract: SPEC 1.0.0 FROZEN
+Baseline: no Git worktree, branch, or commit SHA. Deliverable identity is the file list and SHA-256 hashes.
+Product root: /home/hatch/workspace/p042-establishment/lockfanout
+Build backend: setuptools.build_meta, using setuptools 68.1.2 and wheel 0.42.0.
+The build requirements are pinned in pyproject.toml. The runtime dependency list is empty.
+The package version 1.0.0 follows the frozen tool version in the project book.
+Python command substitution: use /usr/bin/python3 where the plan names python.
+No package index, network access, or global package installation was used.
+The wheel and its smoke-test installation were temporary and removed after verification.
+
+Environment discovery (commands, combined output, and exit codes)
+
+$ pwd -P
+/home/hatch/workspace/p042-establishment/lockfanout
+[exit 0]
+
+$ realpath ../P042_PROJECT_BOOK.md ../P042_IMPLEMENTATION_PLAN.md ../DAY1_GATE.md
+/home/hatch/workspace/p042-establishment/P042_PROJECT_BOOK.md
+/home/hatch/workspace/p042-establishment/P042_IMPLEMENTATION_PLAN.md
+/home/hatch/workspace/p042-establishment/DAY1_GATE.md
+[exit 0]
+
+$ sha256sum ../P042_PROJECT_BOOK.md ../P042_IMPLEMENTATION_PLAN.md ../DAY1_GATE.md
+e854c6807780406f429f63888b178cc79e41c956fbf837809d814bc0240d0157  ../P042_PROJECT_BOOK.md
+391b234fc85a642fa79a26d6f0a5c10001131afe483f889947c5d09d44d21444  ../P042_IMPLEMENTATION_PLAN.md
+2fbcd4bb55a7e6fba498be66509006753647977a7c04c9db3356adae61701a29  ../DAY1_GATE.md
+[exit 0]
+
+$ date -u
+Wed Dec  9 01:01:12 UTC 2026
+[exit 0]
+
+$ uname -srm
+Linux 7.0.0-56-generic x86_64
+[exit 0]
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+IMAGE_ID="hatch-image"
+IMAGE_VERSION="0.1.46"
+[exit 0]
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9D25 126-Core Processor
+CPU family:                              26
+Model:                                   17
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                2995.50
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core cpuid_fault ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid movdiri movdir64b fsrm avx512_vp2intersect flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; IBPB on VMEXIT only
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+[exit 0]
+
+$ nproc
+4
+[exit 0]
+
+$ free -b
+               total        used        free      shared  buff/cache   available
+Mem:      8386400256  2908581888  3873034240   120066048  2062831616  5477818368
+Swap:     1073737728   472641536   601096192
+[exit 0]
+
+$ cat /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpuset.cpus.effective /sys/fs/cgroup/memory.max
+0::/
+cat: /sys/fs/cgroup/cpu.max: No such file or directory
+cat: /sys/fs/cgroup/cpuset.cpus.effective: No such file or directory
+cat: /sys/fs/cgroup/memory.max: No such file or directory
+[exit 1]
+
+$ df -B1 .
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/mapper/rv 161042399232 104771653632 55812747264  66% /home/hatch/workspace/p042-establishment/lockfanout
+[exit 0]
+
+$ command -v python3 python git
+/usr/bin/python3
+/usr/bin/git
+[exit 0]
+
+$ python3 --version
+Python 3.12.3
+[exit 0]
+
+$ python --version
+environment: line 5: python: command not found
+[exit 127]
+
+$ git --version
+git version 2.43.0
+[exit 0]
+
+$ git rev-parse --is-inside-work-tree
+fatal: not a git repository (or any parent up to mount point /home)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+[exit 128]
+
+$ python -m pip --version
+environment: line 5: python: command not found
+[exit 127]
+
+$ env PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1 python -m pip check
+env: ‘python’: No such file or directory
+[exit 127]
+
+$ python -m build --version
+environment: line 5: python: command not found
+[exit 127]
+
+$ python -m pip show setuptools wheel hatchling
+environment: line 5: python: command not found
+[exit 127]
+
+$ python -c import\ sys\;\ print\(sys.executable\)\;\ print\(sys.prefix\)\;\ print\(sys.base_prefix\)
+environment: line 5: python: command not found
+[exit 127]
+
+Python and packaging tools
+PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1
+
+$ python3 -m pip --version
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+[exit 0]
+
+$ python3 -m pip check
+No broken requirements found.
+[exit 0]
+
+$ python3 -m build --version
+/usr/bin/python3: No module named build
+[exit 1]
+
+$ python3 -m pip show setuptools wheel hatchling
+WARNING: Package(s) not found: hatchling
+Name: setuptools
+Version: 68.1.2
+Summary: Easily download, build, install, upgrade, and uninstall Python packages
+Home-page: https://github.com/pypa/setuptools
+Author: Python Packaging Authority
+Author-email: distutils-sig@python.org
+License: 
+Location: /usr/lib/python3/dist-packages
+Requires: 
+Required-by: 
+---
+Name: wheel
+Version: 0.42.0
+Summary: A built-package format for Python
+Home-page: 
+Author: 
+Author-email: Daniel Holth <dholth@fastmail.fm>
+License: 
+Location: /usr/lib/python3/dist-packages
+Requires: 
+Required-by: 
+[exit 0]
+
+$ python3 -c import\ sys\;\ print\(sys.executable\)\;\ print\(sys.prefix\)\;\ print\(sys.base_prefix\)
+/usr/bin/python3
+/usr
+/usr
+[exit 0]
+
+$ python3 -c from\ importlib.metadata\ import\ distributions\;\ print\(sorted\(\(d.metadata\[\"Name\"\]\,\ d.version\)\ for\ d\ in\ distributions\(\)\ if\ d.metadata\[\"Name\"\]\ and\ d.metadata\[\"Name\"\].lower\(\)\ in\ \{\"build\"\,\ \"hatchling\"\,\ \"pip\"\,\ \"setuptools\"\,\ \"wheel\"\}\)\)
+[('pip', '24.0'), ('setuptools', '68.1.2'), ('wheel', '0.42.0')]
+[exit 0]
+
+$ ls /sys/fs/cgroup
+cgroup.controllers
+cgroup.events
+cgroup.freeze
+cgroup.kill
+cgroup.max.depth
+cgroup.max.descendants
+cgroup.pressure
+cgroup.procs
+cgroup.stat
+cgroup.stat.local
+cgroup.subtree_control
+cgroup.threads
+cgroup.type
+cpu.pressure
+cpu.stat
+cpu.stat.local
+io.pressure
+memory.pressure
+[exit 0]
+
+$ command -v pip pip3 uv
+/usr/bin/pip
+/usr/bin/pip3
+[exit 0]
+
+$ ls /usr/bin/python3 /usr/bin/python3.12
+/usr/bin/python3
+/usr/bin/python3.12
+[exit 0]
+
+Initial test discovery with an empty suite
+
+$ python3 -m unittest discover -s tests -v
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+[exit 5]
+
+Final acceptance and offline build from the product root
+PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1 LC_ALL=C
+During the build and installation, TMPDIR was set to $PWD/.t001-build/tmp.
+The build used a staging copy of the packaging inputs. The installation used a local --target directory.
+
+$ python3 -m unittest discover -s tests -v
+test_source_import_exposes_declared_version (test_package.PackageSmokeTest.test_source_import_exposes_declared_version) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK
+[exit 0]
+
+$ env PYTHONPATH=src python3 -c import\ lockfanout\;\ print\(lockfanout.__version__\)
+1.0.0
+[exit 0]
+
+$ mkdir .t001-build
+[exit 0]
+
+$ mkdir -p .t001-build/source/src .t001-build/tmp
+[exit 0]
+
+$ cp pyproject.toml LICENSE .t001-build/source/
+[exit 0]
+
+$ cp -R src/lockfanout .t001-build/source/src/
+[exit 0]
+
+$ python3 -m pip wheel --no-index --no-deps --no-build-isolation --no-cache-dir --wheel-dir .t001-build/wheels .t001-build/source
+Processing ./.t001-build/source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: lockfanout
+  Building wheel for lockfanout (pyproject.toml): started
+  Building wheel for lockfanout (pyproject.toml): finished with status 'done'
+  Created wheel for lockfanout: filename=lockfanout-1.0.0-py3-none-any.whl size=2763 sha256=c56452ff66ada30c745191a487c1e0cd2a3ab5bf08cb11667c1734c6a7cebed7
+  Stored in directory: /home/hatch/workspace/p042-establishment/lockfanout/.t001-build/tmp/pip-ephem-wheel-cache-2_ocsv0a/wheels/64/55/08/6be017de297808b625180cec30bc5b3abfa317ebd06ef7c8d4
+Successfully built lockfanout
+[exit 0]
+
+$ sha256sum .t001-build/wheels/lockfanout-1.0.0-py3-none-any.whl
+c56452ff66ada30c745191a487c1e0cd2a3ab5bf08cb11667c1734c6a7cebed7  .t001-build/wheels/lockfanout-1.0.0-py3-none-any.whl
+[exit 0]
+
+$ python3 -m pip install --no-index --no-deps --no-cache-dir --target .t001-build/installed .t001-build/wheels/lockfanout-1.0.0-py3-none-any.whl
+Processing ./.t001-build/wheels/lockfanout-1.0.0-py3-none-any.whl
+Installing collected packages: lockfanout
+Successfully installed lockfanout-1.0.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[exit 0]
+
+$ env PYTHONPATH=.t001-build/installed python3 -c import\ lockfanout\;\ from\ importlib.metadata\ import\ metadata\;\ info\ =\ metadata\(\"lockfanout\"\)\;\ assert\ lockfanout.__version__\ ==\ info\[\"Version\"\]\;\ assert\ info\[\"Requires-Python\"\]\ ==\ \"\>=3.11\"\;\ assert\ not\ info.get_all\(\"Requires-Dist\"\)\;\ print\(lockfanout.__file__\)\;\ print\(lockfanout.__version__\)\;\ print\(info\[\"Requires-Python\"\]\)
+/home/hatch/workspace/p042-establishment/lockfanout/.t001-build/installed/lockfanout/__init__.py
+1.0.0
+>=3.11
+[exit 0]
+
+Acceptance summary
+- Python 3.12.3 met the Python 3.11+ minimum.
+- pip check passed under python3.
+- The final unittest run passed 1 packaging smoke test. The initial empty suite exited 5.
+- The source and installed-wheel import checks printed 1.0.0.
+- The installed wheel declared Requires-Python >=3.11 and no Requires-Dist entries.
+- python -m build was unavailable. The pip wheel command above exercised the declared backend.
+- The cgroup limit files were unavailable in this mount. free and lscpu describe the VM-visible resources.
+- NOT_TESTED: Python 3.11, Windows, macOS, and sdist generation.

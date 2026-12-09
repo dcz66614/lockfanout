@@ -1,0 +1,31 @@
+=== install ===
+Processing ./dist/lockfanout-1.0.0-py3-none-any.whl
+Installing collected packages: lockfanout
+Successfully installed lockfanout-1.0.0
+INSTALL_EXIT=0
+=== --version ===
+lockfanout 1.0.0
+VERSION_EXIT=0
+=== validate WF01 copy ===
+Validation passed. Workspace members: 2. Warnings: 0.
+VALIDATE_EXIT=0
+=== analyze json ===
+Wrote JSON report.
+JSON_EXIT=0
+=== analyze md ===
+Wrote MD report.
+MD_EXIT=0
+=== analyze html ===
+Wrote HTML report.
+HTML_EXIT=0
+=== report.json conflicts ===
+{'count_status': 'EXACT', 'group_count': 1, 'raw_candidate_subsets': '4', 'selector_count': 2, 'unique_edge_count': 1, 'valid_activation_sets': '3'}
+2
+=== smoke output files ===
+total 24
+drwxrwx---  3 root root   120 Dec  9 02:24 .
+drwxrwxrwt 17 root root   740 Dec  9 02:24 ..
+drwxrwx---  3 root root   100 Dec  9 02:24 WF01
+-rw-------  1 root root 16339 Dec  9 02:24 report.html
+-rw-------  1 root root  1246 Dec  9 02:24 report.json
+-rw-------  1 root root  1512 Dec  9 02:24 report.md

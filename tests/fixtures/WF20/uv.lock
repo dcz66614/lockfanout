@@ -1,0 +1,16 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [
+    [{ package = "stale-control", extra = "c" }, { package = "stale-control", extra = "d" }],
+]
+
+[[package]]
+name = "stale-root"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "stale-control"
+version = "0.1.0"
+source = { virtual = "packages/controller" }

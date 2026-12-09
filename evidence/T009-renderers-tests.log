@@ -1,0 +1,14 @@
+test_count_limit_renders_null_in_both_formats (tests.test_renderers.RendererTests.test_count_limit_renders_null_in_both_formats) ... ok
+test_duplicate_fixture_markdown_matches_json_with_nonzero_attribution (tests.test_renderers.RendererTests.test_duplicate_fixture_markdown_matches_json_with_nonzero_attribution) ... ok
+test_invalid_input_and_unsupported_schema_raise_existing_errors (tests.test_renderers.RendererTests.test_invalid_input_and_unsupported_schema_raise_existing_errors) ... ok
+test_json_matches_spec_and_is_deterministic (tests.test_renderers.RendererTests.test_json_matches_spec_and_is_deterministic) ... ok
+test_large_counts_stay_decimal_strings (tests.test_renderers.RendererTests.test_large_counts_stay_decimal_strings) ... ok
+test_mismatch_warnings_survive_and_unknown_member_bytes_are_unattributed (tests.test_renderers.RendererTests.test_mismatch_warnings_survive_and_unknown_member_bytes_are_unattributed) ... ok
+test_missing_lock_is_allowed_and_measurements_are_null (tests.test_renderers.RendererTests.test_missing_lock_is_allowed_and_measurements_are_null) ... ok
+test_unavailable_raw_spans_stay_null (tests.test_renderers.RendererTests.test_unavailable_raw_spans_stay_null) ... ok
+test_wf01_markdown_matches_json_and_lists_group_sources (tests.test_renderers.RendererTests.test_wf01_markdown_matches_json_and_lists_group_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.033s
+
+OK

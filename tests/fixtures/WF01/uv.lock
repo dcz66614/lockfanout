@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.11"
+conflicts = [[
+    { package = "wf01-member", extra = "cpu" },
+    { package = "wf01-member", extra = "cuda" },
+]]
+
+[manifest]
+members = [
+    "wf01-member",
+    "wf01-root",
+]
+
+[[package]]
+name = "wf01-member"
+version = "0.1.0"
+source = { virtual = "packages/member" }
+
+[[package]]
+name = "wf01-root"
+version = "0.1.0"
+source = { virtual = "." }

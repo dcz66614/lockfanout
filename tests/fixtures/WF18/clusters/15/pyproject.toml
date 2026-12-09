@@ -1,0 +1,14 @@
+[project]
+name = "cluster-15"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"mode-15-a" = []
+"mode-15-b" = []
+"mode-15-c" = []
+"mode-15-d" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "mode-15-a" }, { extra = "mode-15-b" }, { extra = "mode-15-c" }, { extra = "mode-15-d" }],
+]

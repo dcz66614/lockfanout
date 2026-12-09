@@ -1,0 +1,6 @@
+[project]
+name = "containment-root"
+version = "0.1.0"
+
+[tool.uv.workspace]
+members = ["../WF01/packages/member"]

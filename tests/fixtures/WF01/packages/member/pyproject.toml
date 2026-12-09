@@ -1,0 +1,10 @@
+[project]
+name = "wf01-member"
+version = "0.1.0"
+
+[project.optional-dependencies]
+cpu = []
+cuda = []
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]

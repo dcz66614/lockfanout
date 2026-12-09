@@ -1,0 +1,14 @@
+[project]
+name = "star-root"
+version = "0.1.0"
+
+[dependency-groups]
+"docs" = []
+
+[tool.uv]
+conflicts = [
+    [{ group = "docs" }],
+]
+
+[tool.uv.workspace]
+members = ["workers/compute"]

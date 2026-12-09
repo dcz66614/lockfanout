@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==68.1.2", "wheel==0.42.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lockfanout"
+version = "1.0.0"
+description = "Read-only diagnostics for uv workspace conflicts"
+requires-python = ">=3.11"
+dependencies = []
+license = {file = "LICENSE"}
+
+[project.scripts]
+lockfanout = "lockfanout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+[project]
+name = "no-lock-root"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"north" = []
+"east" = []
+"south" = []
+"west" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "north" }, { extra = "east" }],
+    [{ extra = "east" }, { extra = "south" }],
+    [{ extra = "south" }, { extra = "west" }],
+    [{ extra = "west" }, { extra = "north" }],
+]

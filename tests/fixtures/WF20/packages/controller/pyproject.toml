@@ -1,0 +1,14 @@
+[project]
+name = "stale-control"
+version = "0.1.0"
+
+[project.optional-dependencies]
+"a" = []
+"b" = []
+"c" = []
+"d" = []
+
+[tool.uv]
+conflicts = [
+    [{ extra = "a" }, { extra = "b" }, { extra = "c" }],
+]

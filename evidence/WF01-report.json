@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "members": [],
+    "unattributed_bytes": 0
+  },
+  "conflicts": {
+    "count_status": "EXACT",
+    "group_count": 1,
+    "raw_candidate_subsets": "4",
+    "selector_count": 2,
+    "unique_edge_count": 1,
+    "valid_activation_sets": "3"
+  },
+  "inputs": {
+    "lock_schema_version": 1,
+    "pyproject_sha256": "b336ecb9c3d567e9d84eee603df45b45cb4f2f65d2717f37be2f2e8c94a58a93",
+    "uv_lock_sha256": "7833808fbc4fb3595eede3df12a306eb35f37328c5387ccb24bcd8625a01fec3"
+  },
+  "lockfile": {
+    "raw_bytes": 399,
+    "repeated_group_bytes_canonical": 0,
+    "repeated_group_bytes_raw": 0
+  },
+  "schema": "lockfanout.report/1",
+  "tool_version": "1.0.0",
+  "warnings": [
+    "The compatible activation-set count is the number of independent sets in the declared conflict graph. The candidate subset count is the upper bound before conflicts are applied. Neither count measures uv resolver internal search nodes."
+  ],
+  "workspace": {
+    "member_count": 2,
+    "members": [
+      {
+        "is_root": true,
+        "normalized_name": "wf01-root",
+        "relative_path": "."
+      },
+      {
+        "is_root": false,
+        "normalized_name": "wf01-member",
+        "relative_path": "packages/member"
+      }
+    ]
+  }
+}

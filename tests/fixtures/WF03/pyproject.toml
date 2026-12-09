@@ -1,0 +1,15 @@
+[project]
+name = "quality-root"
+version = "0.1.0"
+
+[dependency-groups]
+"lint" = []
+"format" = []
+
+[tool.uv]
+conflicts = [
+    [{ group = "lint" }, { group = "format" }],
+]
+
+[tool.uv.workspace]
+members = ["apps/agent", "libs/shared/core"]
